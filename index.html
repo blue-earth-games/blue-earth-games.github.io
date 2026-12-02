@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blue Earth Games｜ひとりで作る、すぐ遊べるゲーム</title>
+<meta name="description" content="個人ゲーム開発 Blue Earth Games の作品一覧。ブラウザ・スマホですぐ遊べるゲームを作っています。">
+<meta name="theme-color" content="#0a1024">
+<meta property="og:title" content="Blue Earth Games">
+<meta property="og:description" content="ひとりで作る、リンクを開けばすぐ遊べるゲーム。">
+<meta property="og:image" content="https://blue-earth-games.github.io/hoshikuzu/icons/icon-512.png">
+<link rel="icon" href="https://blue-earth-games.github.io/hoshikuzu/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1024;--bg2:#111a38;--card:#141f44;--line:#26346a;--ink:#eef2ff;--dim:#a3acd6;--blue:#4f8cff;--sea:#38d6c4;--gold:#ffd75f;--pink:#ff5fa2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+/* ヘッダー */
+header{position:sticky;top:0;z-index:10;background:#0a1024e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 20px "DotGothic16",monospace;letter-spacing:.04em}
+.logo svg{width:30px;height:30px;flex:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:14px;color:var(--dim);padding:8px 12px;border-radius:8px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--bg2)}
+/* ヒーロー */
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(24px,4vw,44px);background:radial-gradient(ellipse at 80% 0%,#1d3a8a55,transparent 60%),radial-gradient(ellipse at 0% 100%,#0e5c5a44,transparent 55%)}
+.tag{font-size:14px;color:var(--sea);margin:0 0 6px;font-weight:700}
+h1{font-weight:900;font-size:clamp(26px,4.2vw,44px);line-height:1.2;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--dim);margin:0 0 28px}
+.feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,2vw,22px)}
+.feature .thumb{aspect-ratio:16/10;border-radius:14px}
+.new{display:inline-block;font:400 13px "DotGothic16",monospace;background:var(--pink);color:#1a0b2a;padding:2px 10px;border-radius:999px;margin-right:8px}
+.date{color:var(--dim);font-size:14px}
+.feature h2{font:400 clamp(26px,3.4vw,36px)/1.15 "DotGothic16",monospace;margin:10px 0 8px;color:var(--gold)}
+.feature p{margin:0 0 16px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--gold);color:#1a1405}
+.btn.sub{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+/* サムネイル（canvasで描く） */
+.thumb{position:relative;overflow:hidden;background:#05081a;display:block}
+.thumb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* セクション */
+section{padding:clamp(30px,5vw,56px) 0;border-top:1px solid var(--line)}
+h2.sec{font-weight:900;font-size:clamp(22px,3vw,30px);margin:0 0 6px;display:flex;align-items:baseline;gap:10px}
+h2.sec small{font-size:14px;color:var(--dim);font-weight:400}
+.secLead{color:var(--dim);margin:0 0 20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.chip{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:8px 14px;font:700 14px "Zen Kaku Gothic New",sans-serif;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card .thumb{aspect-ratio:16/10}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font:400 20px/1.3 "DotGothic16",monospace}
+.card p{margin:0;font-size:14px;color:var(--dim);flex:1}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.meta span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--dim)}
+.card .btn{min-height:42px;margin-top:6px}
+.card.soon{border-style:dashed;opacity:.8}
+.card.soon .thumb{display:grid;place-items:center;color:var(--dim);font:400 18px "DotGothic16",monospace;background:repeating-linear-gradient(135deg,#0e1633,#0e1633 12px,#111b3d 12px,#111b3d 24px)}
+/* 日記・運営者 */
+.diary{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.diary li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.diary time{font-size:13px;color:var(--sea);font-weight:700}
+.diary b{display:block;margin:2px 0}
+.diary p{margin:0;font-size:14px;color:var(--dim)}
+.about{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.about svg{width:84px;height:84px}
+.about p{margin:0 0 8px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav a{padding:6px 10px}
+@media(max-width:720px){.feature{grid-template-columns:minmax(0,1fr)}header nav a{padding:8px}}
+@media(max-width:420px){header .logo span{display:none}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Blue Earth Games トップ">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#1d3a8a"/><path d="M7 12c4-2 6 2 9 0s4-4 8-2c1 3 0 6-3 7s-4 4-8 3-7-4-6-8z" fill="#38d6c4"/><circle cx="16" cy="16" r="14" fill="none" stroke="#4f8cff" stroke-width="2"/></svg>
+      <span>Blue Earth Games</span>
+    </a>
+    <nav aria-label="メイン">
+      <a href="#games">ゲーム</a>
+      <a href="#diary">開発日記</a>
+      <a href="#about">運営者情報</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <p class="tag">Games by a solo developer in Japan</p>
+      <h1>ひとりで作る、リンクを開けばすぐ遊べるゲーム。</h1>
+      <p class="lead">インストール不要。ブラウザでもスマホでも、無料で遊べます。</p>
+      <div class="feature" id="feature"></div>
+    </div>
+  </div>
+
+  <section id="games">
+    <div class="wrap">
+      <h2 class="sec">ゲーム一覧 <small id="count"></small></h2>
+      <p class="secLead">気になるジャンルから選んでください。</p>
+      <div class="chips" id="chips" role="group" aria-label="ジャンルで絞り込む"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="diary">
+    <div class="wrap">
+      <h2 class="sec">開発日記</h2>
+      <p class="secLead">作っている途中のこと、考えたことを残しています。</p>
+      <ul class="diary" id="diaryList"></ul>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#1d3a8a"/><path d="M7 12c4-2 6 2 9 0s4-4 8-2c1 3 0 6-3 7s-4 4-8 3-7-4-6-8z" fill="#38d6c4"/><circle cx="16" cy="16" r="14" fill="none" stroke="#4f8cff" stroke-width="2"/></svg>
+      <div>
+        <h2 class="sec">運営者情報</h2>
+        <p>Blue Earth Games は、ひとりで企画・プログラム・音楽まで作っている個人のゲーム制作チームです。「開いてすぐ遊べて、思わずもう1回やりたくなる」ゲームを目指しています。</p>
+        <p>新作のお知らせは X（<a href="https://x.com/blueearth_dev">@blueearth_dev</a>）で発信しています。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="フッター">
+      <a href="#top">トップ</a><a href="#games">ゲーム一覧</a><a href="#diary">開発日記</a><a href="#about">運営者情報</a><a href="https://x.com/blueearth_dev">X</a>
+    </nav>
+    <div>© 2026 Blue Earth Games</div>
+  </div>
+</footer>
+
+<script>
+{
+// ===== 作品データ：新しいゲームを作ったら、ここに1つ足すだけで一覧に並ぶ =====
+const GAMES = [
+  {
+    id: 'hoshikuzu', title: '星屑シューター 極', date: '2026-12-02', genre: '弾幕・アクション',
+    hook: '攻撃なし・残機なし。7つの弾幕を、被弾ゼロで避けきれ。',
+    desc: '上位0.1%しかクリアできない弾幕避けゲーム。弾をかすめる「グレイズ」で音が駆け上がる。全7面・約3分15秒、BGMは面ごとに展開する1曲。',
+    tags: ['ブラウザ', 'スマホ', '無料', '高難易度'],
+    url: 'https://blue-earth-games.github.io/hoshikuzu/', art: 'danmaku', isNew: true
+  }
+];
+const DIARY = [
+  { date: '2026-12-03', title: 'Xアカウントを始めました', body: 'プレイ映像も投稿しています。新作の情報はXで発信していきます。' },
+  { date: '2026-12-03', title: '『星屑シューター 極』をスマホで遊べるようにしました', body: 'ホーム画面に追加すると、アプリのように全画面で遊べます。一度開けばオフラインでもOK。' },
+  { date: '2026-12-02', title: '弾幕避けゲームを作り始めました', body: '最初は撃てるシューティングでしたが、「避けるだけ」にしたら一気に面白くなりました。BGMもゲームの長さにぴったり合わせて作っています。' }
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = d => { const [y, m, dd] = d.split('-').map(Number); return y + '年' + m + '月' + dd + '日'; };
+
+// ===== サムネイル：canvasで動く弾幕を描く =====
+const arts = [];
+function makeThumb(el, kind) {
+  const cv = document.createElement('canvas'); el.appendChild(cv);
+  arts.push({ cv, kind, t: Math.random() * 1000 });
+}
+function drawArt(a) {
+  const cv = a.cv, r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const x = cv.getContext('2d'), T = Math.PI * 2, s = h / 300;
+  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#1a1250'); g.addColorStop(1, '#05041a');
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  if (a.kind === 'danmaku') {
+    const cx = w * .62, cy = h * .42, t = a.t;
+    for (let arm = 0; arm < 8; arm++) for (let k = 0; k < 26; k++) {
+      const dir = arm < 4 ? 1 : -1, ang = dir * (t * .02 - k * .12) + arm * T / 4 + (arm < 4 ? 0 : .4), rad = (18 + k * 11) * s;
+      const px = cx + Math.cos(ang) * rad, py = cy + Math.sin(ang) * rad, col = arm < 4 ? '#5fe1ff' : '#ff5fa2', rr = 3.6 * s;
+      x.globalAlpha = .3; x.fillStyle = col; x.beginPath(); x.arc(px, py, rr * 1.9, 0, T); x.fill();
+      x.globalAlpha = 1; x.beginPath(); x.arc(px, py, rr, 0, T); x.fill();
+      x.fillStyle = '#fff'; x.beginPath(); x.arc(px, py, rr * .5, 0, T); x.fill();
+    }
+    x.fillStyle = '#ffd75f'; x.shadowColor = '#ffd75f'; x.shadowBlur = 20 * s; x.beginPath();
+    for (let k = 0; k < 10; k++) { const rr = (k % 2 ? 9 : 22) * s, an = -Math.PI / 2 + k * Math.PI / 5 + t * .01; x.lineTo(cx + Math.cos(an) * rr, cy + Math.sin(an) * rr); }
+    x.closePath(); x.fill(); x.shadowBlur = 0;
+    const sx = cx - 40 * s + Math.sin(t * .03) * 30 * s, sy = h * .86;
+    x.fillStyle = '#8a7dff'; x.beginPath(); x.moveTo(sx, sy - 12 * s); x.lineTo(sx + 10 * s, sy + 8 * s); x.lineTo(sx, sy + 5 * s); x.lineTo(sx - 10 * s, sy + 8 * s); x.closePath(); x.fill();
+    x.fillStyle = '#ffd75f'; x.font = (13 * s) + 'px DotGothic16, monospace'; x.textAlign = 'center'; x.fillText('GRAZE ×' + (12 + Math.floor(t / 20) % 40), sx, sy - 22 * s);
+  }
+}
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop() { for (const a of arts) { if (!still) a.t += 1; drawArt(a); } if (!still) requestAnimationFrame(loop); }
+
+// ===== 新作（ヒーロー） =====
+const latest = [...GAMES].sort((a, b) => b.date.localeCompare(a.date))[0];
+$('feature').innerHTML =
+  '<a class="thumb" href="' + esc(latest.url) + '" aria-label="' + esc(latest.title) + 'を遊ぶ"></a>' +
+  '<div><div><span class="new">NEW</span><span class="date">' + fmt(latest.date) + '公開</span></div>' +
+  '<h2>' + esc(latest.title) + '</h2><p>' + esc(latest.hook) + '<br>' + esc(latest.desc) + '</p>' +
+  '<div class="btns"><a class="btn" href="' + esc(latest.url) + '">今すぐ遊ぶ（無料）</a><a class="btn sub" href="#games">ほかのゲームを見る</a></div></div>';
+makeThumb($('feature').querySelector('.thumb'), latest.art);
+
+// ===== 一覧とジャンル絞り込み =====
+const genres = ['すべて', ...new Set(GAMES.map(g => g.genre))];
+let current = 'すべて';
+function renderGrid() {
+  const list = GAMES.filter(g => current === 'すべて' || g.genre === current);
+  arts.length = 0; makeThumb($('feature').querySelector('.thumb'), latest.art);
+  $('grid').innerHTML = list.map(g =>
+    '<article class="card"><a class="thumb" href="' + esc(g.url) + '" aria-label="' + esc(g.title) + 'を遊ぶ" data-art="' + esc(g.art) + '"></a>' +
+    '<div class="body"><div class="meta"><span>' + esc(g.genre) + '</span>' + g.tags.map(t => '<span>' + esc(t) + '</span>').join('') + '</div>' +
+    '<h3>' + esc(g.title) + '</h3><p>' + esc(g.hook) + '</p><a class="btn" href="' + esc(g.url) + '">遊ぶ</a></div></article>'
+  ).join('') +
+  '<article class="card soon" aria-label="次の作品は準備中"><div class="thumb">COMING SOON</div><div class="body"><h3>次の作品を準備中</h3><p>新作の情報は X でお知らせします。</p></div></article>';
+  $('grid').querySelectorAll('.thumb[data-art]').forEach(el => makeThumb(el, el.dataset.art));
+  $('count').textContent = GAMES.length + '本';
+}
+$('chips').innerHTML = genres.map(g => '<button class="chip" type="button" aria-pressed="' + (g === current) + '">' + esc(g) + '</button>').join('');
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  current = b.textContent;
+  $('chips').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  renderGrid();
+});
+renderGrid();
+
+// ===== 開発日記 =====
+$('diaryList').innerHTML = DIARY.map(d =>
+  '<li><time datetime="' + esc(d.date) + '">' + fmt(d.date) + '</time><b>' + esc(d.title) + '</b><p>' + esc(d.body) + '</p></li>'
+).join('');
+
+requestAnimationFrame(loop);
+if (still) loop();
+}
+</script>
+</body>
+</html>
