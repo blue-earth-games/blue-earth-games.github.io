@@ -145,6 +145,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
 // ===== 作品データ：新しいゲームはここに1つ足すだけで目録に並ぶ（ja / en の両方を書く） =====
 const GAMES = [
   {
+    date: '2026-12-03', url: 'https://blue-earth-games.github.io/gururi/', art: 'drop',
+    ja: {
+      title: 'ぐるりドロップ', genre: '落ちものパズル',
+      lead: '盤ごと回せ。重力が変われば、全部が落ちる。',
+      desc: '同じ色を四つつなげて消す落ちものパズル。ただし盤面そのものを九十度回せる。回した瞬間に重力の向きが変わり、宝石がいっせいに転がり落ちて連鎖が起きる。回転で起きた消去は得点二倍。',
+      tags: ['ブラウザ', 'スマートフォン', '無料']
+    },
+    en: {
+      title: 'Gururi Drop', genre: 'Falling-block puzzle',
+      lead: 'Spin the whole board. Change gravity, and everything falls.',
+      desc: 'Connect four of a color to clear them — but you can also turn the board itself 90°. The moment it turns, gravity shifts, every gem tumbles, and chains go off. Anything cleared by a spin scores double.',
+      tags: ['Browser', 'Mobile', 'Free']
+    }
+  },
+  {
     date: '2026-12-02', url: 'https://blue-earth-games.github.io/hoshikuzu/', art: 'danmaku',
     ja: {
       title: '星屑シューター 極', genre: '弾幕避け',
@@ -161,6 +176,7 @@ const GAMES = [
   }
 ];
 const LOG = [
+  { date: '2026-12-03', ja: ['『ぐるりドロップ』を公開', '盤面ごと九十度回せる落ちものパズル。日本語と英語に対応しています。'], en: ['Released Gururi Drop', 'A falling-block puzzle where you can spin the whole board 90°. Available in Japanese and English.'] },
   { date: '2026-12-03', ja: ['X をはじめました', 'プレイ映像も公開しています。'], en: ['Started an X account', 'Gameplay videos are up there too.'] },
   { date: '2026-12-03', ja: ['『星屑シューター 極』をスマートフォンに対応', 'ホーム画面に追加すると全画面で遊べます。一度開けばオフラインでも動きます。'], en: ['Hoshikuzu Shooter now works on phones', 'Add it to your home screen to play full screen. Once opened, it even works offline.'] },
   { date: '2026-12-02', ja: ['『星屑シューター 極』を公開', '撃つのをやめ、避けることだけに絞りました。'], en: ['Released Hoshikuzu Shooter: Kiwami', 'I took away shooting and kept only the dodging.'] }
@@ -192,12 +208,29 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 // ===== 動く弾幕の絵（ヒーローと目録で共用） =====
 const arts = [];
 function attach(cv, kind, dim) { arts.push({ cv, kind, dim, t: Math.random() * 600 }); }
+// 盤が九十度ずつ回り、宝石が転がる絵（ぐるりドロップ）
+function drop(x, w, h, s, t, dim) {
+  const T = Math.PI * 2, n = 6, size = Math.min(w, h) * (dim ? .5 : .62), cell = size / n, cx = w * (dim ? .7 : .62), cy = h * .5;
+  const cyc = 240, ph = t % cyc, k = Math.floor(t / cyc), e = Math.min(1, Math.max(0, (ph - 150) / 50)), ease = e < .5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2;
+  const ang = (k + ease) * T / 4;
+  const pat = ['......', '..b...', '.bc..b', 'cbb.cc', 'bccbbc', 'ccbbcb'];
+  x.save(); x.translate(cx, cy); x.rotate(ang);
+  x.strokeStyle = '#ece8e133'; x.lineWidth = 2 * s; x.strokeRect(-size / 2 - 8 * s, -size / 2 - 8 * s, size + 16 * s, size + 16 * s);
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const v = pat[r][c]; if (v === '.') continue;
+    const gx = -size / 2 + c * cell, gy = -size / 2 + r * cell, p = cell * .1;
+    x.globalAlpha = .18; x.fillStyle = v === 'b' ? '#3d6bff' : '#ece8e1'; x.fillRect(gx - p, gy - p, cell + 2 * p, cell + 2 * p);
+    x.globalAlpha = v === 'b' ? .95 : .8; x.fillRect(gx + p, gy + p, cell - 2 * p, cell - 2 * p);
+  }
+  x.restore(); x.globalAlpha = 1;
+}
 function draw(a) {
   const cv = a.cv, r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
   const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   const x = cv.getContext('2d'), T = Math.PI * 2, s = Math.min(w, h * 1.6) / 520, t = a.t;
   x.fillStyle = '#050507'; x.fillRect(0, 0, w, h);
+  if (a.kind === 'drop') { drop(x, w, h, s, t, a.dim); return; }
   const cx = w * (a.dim ? .7 : .6), cy = h * .4;
   for (let arm = 0; arm < 10; arm++) for (let k = 0; k < 34; k++) {
     const dir = arm < 5 ? 1 : -1, ang = dir * (t * .012 - k * .1) + arm * T / 5 + (arm < 5 ? 0 : .3), rad = (24 + k * 15) * s;
