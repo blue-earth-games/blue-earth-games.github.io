@@ -44,7 +44,7 @@ html[lang=en] h2{letter-spacing:.06em}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a0a0b66 0%,#0a0a0b00 30%,#0a0a0bcc 75%,#0a0a0b 100%),linear-gradient(90deg,#0a0a0bee 0%,#0a0a0b66 55%,#0a0a0b00 100%)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(48px,8vw,96px)}
-.kicker{display:inline-block;font:700 13px "BIZ UDPGothic",sans-serif;color:#0a0a0b;background:var(--ink);padding:3px 10px;margin:0 0 20px;letter-spacing:.1em}
+.hero .kicker{display:inline-block;font:700 13px "BIZ UDPGothic",sans-serif;color:#0a0a0b;background:var(--ink);padding:3px 10px;margin:0 0 20px;letter-spacing:.1em}
 .hero h1{font:400 clamp(42px,8vw,104px)/1.08 "Dela Gothic One",sans-serif;margin:0 0 22px;letter-spacing:.01em}
 .hero p{max-width:34em;color:#c9c4bb;margin:0 0 34px;font-size:clamp(15px,1.6vw,17px)}
 .actions{display:flex;gap:14px;flex-wrap:wrap}
@@ -84,7 +84,8 @@ h2 small{display:block;font:700 13px "BIZ UDPGothic",sans-serif;color:var(--dim)
 footer{border-top:1px solid var(--rule);padding:36px 0 48px;color:var(--dim);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
 @media(max-width:760px){.work{grid-template-columns:minmax(0,1fr)}.log li{grid-template-columns:minmax(0,1fr);gap:4px}.sec{grid-template-columns:minmax(0,1fr);gap:28px}h2{writing-mode:horizontal-tb;letter-spacing:.08em;border-left:0;border-top:4px solid var(--blue);padding:14px 0 0}h2 small{display:inline;margin:0 0 0 12px}}
-@media(max-width:420px){nav{gap:14px}nav a{font-size:13px}.logo{font-size:19px}}
+@media(max-width:420px){nav{gap:14px}nav a{font-size:13px}.logo{font-size:17px}}
+@media(max-width:600px){.hright nav{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot canvas{transition:none}}
 </style>
 </head>
