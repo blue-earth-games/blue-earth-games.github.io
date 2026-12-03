@@ -127,7 +127,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
       <h2 data-i18n="h.about">運営者</h2>
       <div>
         <p data-i18n-html="about1">Blue Earth Games は、企画からプログラム、音楽までをひとりで手がける個人のゲーム制作です。インストール不要で、リンクを開けばすぐに遊べる作品をつくっています。</p>
-        <p data-i18n-html="about2">新作の知らせは X の <a href="https://x.com/blueearth_dev">@blueearth_dev</a> にて。</p>
+        <p data-i18n-html="about2">新作の知らせは X の <a href="https://x.com/blueearth_dev">@blueearth_dev</a> にて。気に入ったら <a href="https://ko-fi.com/blueearthgames">Ko-fi</a> で応援してもらえると、次の作品の力になります。</p>
       </div>
     </div>
   </section>
@@ -136,7 +136,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
 <footer>
   <div class="wrap">
     <span>© 2026 Blue Earth Games</span>
-    <nav aria-label="フッター"><a href="#works" data-i18n="nav.works">作品</a><a href="#journal" data-i18n="nav.log">記録</a><a href="#about" data-i18n="nav.about">運営者</a><a href="https://x.com/blueearth_dev">X</a></nav>
+    <nav aria-label="フッター"><a href="#works" data-i18n="nav.works">作品</a><a href="#journal" data-i18n="nav.log">記録</a><a href="#about" data-i18n="nav.about">運営者</a><a href="https://x.com/blueearth_dev">X</a><a href="https://ko-fi.com/blueearthgames">Ko-fi</a></nav>
   </div>
 </footer>
 
@@ -172,7 +172,7 @@ const UI = {
     'h.works': '作品', 'h.log': '記録', 'h.about': '運営者', btnPlay: '遊ぶ', soonTag: '制作中', soon: '次の作品をつくっています',
     count: n => '全' + n + '作', released: ' 公開', toggle: 'EN', toggleLabel: 'Switch to English',
     about1: 'Blue Earth Games は、企画からプログラム、音楽までをひとりで手がける個人のゲーム制作です。インストール不要で、リンクを開けばすぐに遊べる作品をつくっています。',
-    about2: '新作の知らせは X の <a href="https://x.com/blueearth_dev">@blueearth_dev</a> にて。',
+    about2: '新作の知らせは X の <a href="https://x.com/blueearth_dev">@blueearth_dev</a> にて。気に入ったら <a href="https://ko-fi.com/blueearthgames">Ko-fi</a> で応援してもらえると、次の作品の力になります。',
     title: 'Blue Earth Games', playLabel: t => t + 'を遊ぶ', date: d => d.replace(/-/g, '.')
   },
   en: {
@@ -180,7 +180,7 @@ const UI = {
     'h.works': 'Works', 'h.log': 'Journal', 'h.about': 'About', btnPlay: 'Play', soonTag: 'In progress', soon: 'The next game is on its way',
     count: n => n + (n > 1 ? ' titles' : ' title'), released: '', toggle: '日本語', toggleLabel: '日本語に切り替える',
     about1: 'Blue Earth Games is a one-person studio from Japan — design, code and music all made by one developer. Every game runs in your browser: no install, just open the link and play.',
-    about2: 'News about new games is posted on X at <a href="https://x.com/blueearth_dev">@blueearth_dev</a>.',
+    about2: 'News about new games is posted on X at <a href="https://x.com/blueearth_dev">@blueearth_dev</a>. If you enjoy the games, you can support the next one on <a href="https://ko-fi.com/blueearthgames">Ko-fi</a>.',
     title: 'Blue Earth Games', playLabel: t => 'Play ' + t,
     date: d => { const [y, m, dd] = d.split('-').map(Number); return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + ' ' + dd + ', ' + y; }
   }
