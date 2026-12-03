@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blue Earth Games</title>
-<meta name="description" content="個人ゲーム制作 Blue Earth Games の作品一覧。ブラウザ・スマホですぐ遊べるゲーム。">
+<meta name="description" content="個人ゲーム制作 Blue Earth Games の作品一覧。ブラウザ・スマホですぐ遊べるゲーム。 / Games by a solo developer in Japan, playable right in your browser.">
 <meta name="theme-color" content="#0a0a0b">
 <meta property="og:title" content="Blue Earth Games">
 <meta property="og:description" content="ひとりで作る、すぐ遊べるゲーム。">
@@ -34,6 +34,11 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 nav{display:flex;gap:clamp(14px,3vw,36px)}
 nav a{text-decoration:none;font-size:14px;color:var(--dim);padding:10px 0;transition:color .2s}
 nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hright{display:flex;align-items:center;gap:clamp(14px,3vw,36px)}
+.lang{min-height:36px;padding:0 12px;background:transparent;color:var(--ink);border:1px solid #ece8e166;font:700 13px "BIZ UDPGothic",sans-serif;cursor:pointer;letter-spacing:.06em}
+.lang:hover{border-color:var(--ink)}
+.lang:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+html[lang=en] h2{letter-spacing:.06em}
 /* ヒーロー */
 .hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;overflow:hidden;background:#050507}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -87,7 +92,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
 <header id="hdr">
   <div class="wrap">
     <a class="logo" href="#top"><i></i>Blue Earth Games</a>
-    <nav aria-label="メイン"><a href="#works">作品</a><a href="#journal">記録</a><a href="#about">運営者</a></nav>
+    <div class="hright"><nav aria-label="メイン"><a href="#works" data-i18n="nav.works">作品</a><a href="#journal" data-i18n="nav.log">記録</a><a href="#about" data-i18n="nav.about">運営者</a></nav><button class="lang" id="langBtn" type="button">EN</button></div>
   </div>
 </header>
 
@@ -95,33 +100,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
   <div class="hero">
     <canvas id="heroArt" aria-hidden="true"></canvas>
     <div class="wrap">
-      <p class="kicker">最新作</p>
+      <p class="kicker" data-i18n="kicker">最新作</p>
       <h1 id="heroTitle"></h1>
       <p id="heroText"></p>
-      <div class="actions"><a class="btn" id="heroPlay" href="#">今すぐ遊ぶ</a><a class="btn line" href="#works">作品一覧</a></div>
+      <div class="actions"><a class="btn" id="heroPlay" href="#" data-i18n="play">今すぐ遊ぶ</a><a class="btn line" href="#works" data-i18n="all">作品一覧</a></div>
     </div>
   </div>
 
   <section id="works">
     <div class="wrap">
-      <div class="sec"><h2>作品<small id="count"></small></h2>
+      <div class="sec"><h2><span data-i18n="h.works">作品</span><small id="count"></small></h2>
       <ol class="works" id="workList"></ol></div>
     </div>
   </section>
 
   <section id="journal">
     <div class="wrap">
-      <div class="sec"><h2>記録</h2>
+      <div class="sec"><h2 data-i18n="h.log">記録</h2>
       <ul class="log" id="logList"></ul></div>
     </div>
   </section>
 
   <section id="about">
     <div class="wrap sec about">
-      <h2>運営者</h2>
+      <h2 data-i18n="h.about">運営者</h2>
       <div>
-        <p>Blue Earth Games は、企画からプログラム、音楽までをひとりで手がける個人のゲーム制作です。インストール不要で、リンクを開けばすぐに遊べる作品をつくっています。</p>
-        <p>新作の知らせは X の <a href="https://x.com/blueearth_dev">@blueearth_dev</a> にて。</p>
+        <p data-i18n-html="about1">Blue Earth Games は、企画からプログラム、音楽までをひとりで手がける個人のゲーム制作です。インストール不要で、リンクを開けばすぐに遊べる作品をつくっています。</p>
+        <p data-i18n-html="about2">新作の知らせは X の <a href="https://x.com/blueearth_dev">@blueearth_dev</a> にて。</p>
       </div>
     </div>
   </section>
@@ -130,31 +135,58 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
 <footer>
   <div class="wrap">
     <span>© 2026 Blue Earth Games</span>
-    <nav aria-label="フッター"><a href="#works">作品</a><a href="#journal">記録</a><a href="#about">運営者</a><a href="https://x.com/blueearth_dev">X</a></nav>
+    <nav aria-label="フッター"><a href="#works" data-i18n="nav.works">作品</a><a href="#journal" data-i18n="nav.log">記録</a><a href="#about" data-i18n="nav.about">運営者</a><a href="https://x.com/blueearth_dev">X</a></nav>
   </div>
 </footer>
 
 <script>
 {
-// ===== 作品データ：新しいゲームはここに1つ足すだけで目録に並ぶ =====
+// ===== 作品データ：新しいゲームはここに1つ足すだけで目録に並ぶ（ja / en の両方を書く） =====
 const GAMES = [
   {
-    title: '星屑シューター 極', en: 'Hoshikuzu Shooter', date: '2026-12-02', genre: '弾幕避け',
-    lead: '攻撃なし、残機なし。七つの弾幕を、被弾ゼロで避けきれ。',
-    desc: '弾のすれすれを通る「グレイズ」で音が駆け上がる、上位0.1%しかクリアできない弾幕避けゲーム。全七面、約三分十五秒。ゲームの長さに合わせて書いた一曲のBGMとともに。',
-    tags: ['ブラウザ', 'スマートフォン', '無料'],
-    url: 'https://blue-earth-games.github.io/hoshikuzu/', art: 'danmaku'
+    date: '2026-12-02', url: 'https://blue-earth-games.github.io/hoshikuzu/', art: 'danmaku',
+    ja: {
+      title: '星屑シューター 極', genre: '弾幕避け',
+      lead: '攻撃なし、残機なし。七つの弾幕を、被弾ゼロで避けきれ。',
+      desc: '弾のすれすれを通る「グレイズ」で音が駆け上がる、上位0.1%しかクリアできない弾幕避けゲーム。全七面、約三分十五秒。ゲームの長さに合わせて書いた一曲のBGMとともに。',
+      tags: ['ブラウザ', 'スマートフォン', '無料']
+    },
+    en: {
+      title: 'Hoshikuzu Shooter: Kiwami', genre: 'Bullet-hell dodger',
+      lead: 'No shots. No lives. Survive seven barrages without a single hit.',
+      desc: 'A bullet-hell dodging game only the top 0.1% can clear. Every near miss — a "graze" — sends the music climbing. Seven stages, about 3 minutes 15 seconds, scored with one track written to the exact length of the game.',
+      tags: ['Browser', 'Mobile', 'Free']
+    }
   }
 ];
 const LOG = [
-  { date: '2026-12-03', title: 'X をはじめました', body: 'プレイ映像も公開しています。' },
-  { date: '2026-12-03', title: '『星屑シューター 極』をスマートフォンに対応', body: 'ホーム画面に追加すると全画面で遊べます。一度開けばオフラインでも動きます。' },
-  { date: '2026-12-02', title: '『星屑シューター 極』を公開', body: '撃つのをやめ、避けることだけに絞りました。' }
+  { date: '2026-12-03', ja: ['X をはじめました', 'プレイ映像も公開しています。'], en: ['Started an X account', 'Gameplay videos are up there too.'] },
+  { date: '2026-12-03', ja: ['『星屑シューター 極』をスマートフォンに対応', 'ホーム画面に追加すると全画面で遊べます。一度開けばオフラインでも動きます。'], en: ['Hoshikuzu Shooter now works on phones', 'Add it to your home screen to play full screen. Once opened, it even works offline.'] },
+  { date: '2026-12-02', ja: ['『星屑シューター 極』を公開', '撃つのをやめ、避けることだけに絞りました。'], en: ['Released Hoshikuzu Shooter: Kiwami', 'I took away shooting and kept only the dodging.'] }
 ];
+// ===== 画面の文言 =====
+const UI = {
+  ja: {
+    'nav.works': '作品', 'nav.log': '記録', 'nav.about': '運営者', kicker: '最新作', play: '今すぐ遊ぶ', all: '作品一覧',
+    'h.works': '作品', 'h.log': '記録', 'h.about': '運営者', btnPlay: '遊ぶ', soonTag: '制作中', soon: '次の作品をつくっています',
+    count: n => '全' + n + '作', released: ' 公開', toggle: 'EN', toggleLabel: 'Switch to English',
+    about1: 'Blue Earth Games は、企画からプログラム、音楽までをひとりで手がける個人のゲーム制作です。インストール不要で、リンクを開けばすぐに遊べる作品をつくっています。',
+    about2: '新作の知らせは X の <a href="https://x.com/blueearth_dev">@blueearth_dev</a> にて。',
+    title: 'Blue Earth Games', playLabel: t => t + 'を遊ぶ', date: d => d.replace(/-/g, '.')
+  },
+  en: {
+    'nav.works': 'Works', 'nav.log': 'Journal', 'nav.about': 'About', kicker: 'New release', play: 'Play now', all: 'All works',
+    'h.works': 'Works', 'h.log': 'Journal', 'h.about': 'About', btnPlay: 'Play', soonTag: 'In progress', soon: 'The next game is on its way',
+    count: n => n + (n > 1 ? ' titles' : ' title'), released: '', toggle: '日本語', toggleLabel: '日本語に切り替える',
+    about1: 'Blue Earth Games is a one-person studio from Japan — design, code and music all made by one developer. Every game runs in your browser: no install, just open the link and play.',
+    about2: 'News about new games is posted on X at <a href="https://x.com/blueearth_dev">@blueearth_dev</a>.',
+    title: 'Blue Earth Games', playLabel: t => 'Play ' + t,
+    date: d => { const [y, m, dd] = d.split('-').map(Number); return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + ' ' + dd + ', ' + y; }
+  }
+};
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = d => d.replace(/-/g, '.');
 
 // ===== 動く弾幕の絵（ヒーローと目録で共用） =====
 const arts = [];
@@ -181,35 +213,52 @@ function draw(a) {
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function loop() { for (const a of arts) { if (!still) a.t += 1; draw(a); } if (!still) requestAnimationFrame(loop); }
 
-// ===== ヒーロー：いちばん新しい作品 =====
-const latest = [...GAMES].sort((a, b) => b.date.localeCompare(a.date))[0];
-$('heroTitle').textContent = latest.title;
-$('heroText').textContent = latest.lead;
-$('heroPlay').href = latest.url;
-attach($('heroArt'), latest.art, true);
+// ===== 言語の切り替え =====
+let lang = 'ja';
+try { lang = localStorage.getItem('beg-lang') || (/^ja/i.test(navigator.language || 'ja') ? 'ja' : 'en'); } catch (e) {}
+if (location.hash === '#en' || location.hash === '#ja') lang = location.hash.slice(1);
 
-// ===== 作品目録 =====
-$('workList').innerHTML = GAMES.map((g, i) =>
-  '<li class="work"><a class="shot" href="' + esc(g.url) + '" aria-label="' + esc(g.title) + 'を遊ぶ"><canvas></canvas></a>' +
-  '<div><div class="meta"><span>' + fmt(g.date) + ' 公開</span><span>' + esc(g.genre) + '</span></div>' +
-  '<h3>' + esc(g.title) + '</h3><p>' + esc(g.desc) + '</p>' +
-  '<div class="tags">' + g.tags.map(t => '<span>' + esc(t) + '</span>').join('') + '</div>' +
-  '<a class="btn" href="' + esc(g.url) + '">遊ぶ</a></div></li>'
-).join('') + '<li class="work soon"><div><div class="meta"><span>制作中</span></div><h3>次の作品をつくっています</h3></div></li>';
-$('workList').querySelectorAll('.shot canvas').forEach((cv, i) => attach(cv, GAMES[i].art, false));
-$('count').textContent = '全' + GAMES.length + '作';
+function render() {
+  const L = UI[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = L[el.dataset.i18n]; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = L[el.dataset.i18nHtml]; });
+  const btn = $('langBtn'); btn.textContent = L.toggle; btn.setAttribute('aria-label', L.toggleLabel);
 
-// ===== 記録 =====
-$('logList').innerHTML = LOG.map(l =>
-  '<li><time datetime="' + esc(l.date) + '">' + fmt(l.date) + '</time><div><b>' + esc(l.title) + '</b><p>' + esc(l.body) + '</p></div></li>'
-).join('');
+  arts.length = 0;
+  const latest = [...GAMES].sort((a, b) => b.date.localeCompare(a.date))[0];
+  $('heroTitle').textContent = latest[lang].title;
+  $('heroText').textContent = latest[lang].lead;
+  $('heroPlay').href = latest.url;
+  attach($('heroArt'), latest.art, true);
+
+  $('workList').innerHTML = GAMES.map(g => { const d = g[lang];
+    return '<li class="work"><a class="shot" href="' + esc(g.url) + '" aria-label="' + esc(L.playLabel(d.title)) + '"><canvas></canvas></a>' +
+      '<div><div class="meta"><span>' + esc(L.date(g.date) + L.released) + '</span><span>' + esc(d.genre) + '</span></div>' +
+      '<h3>' + esc(d.title) + '</h3><p>' + esc(d.desc) + '</p>' +
+      '<div class="tags">' + d.tags.map(t => '<span>' + esc(t) + '</span>').join('') + '</div>' +
+      '<a class="btn" href="' + esc(g.url) + '">' + esc(L.btnPlay) + '</a></div></li>'; }
+  ).join('') + '<li class="work soon"><div><div class="meta"><span>' + esc(L.soonTag) + '</span></div><h3>' + esc(L.soon) + '</h3></div></li>';
+  $('workList').querySelectorAll('.shot canvas').forEach((cv, i) => attach(cv, GAMES[i].art, false));
+  $('count').textContent = L.count(GAMES.length);
+
+  $('logList').innerHTML = LOG.map(l =>
+    '<li><time datetime="' + esc(l.date) + '">' + esc(L.date(l.date)) + '</time><div><b>' + esc(l[lang][0]) + '</b><p>' + esc(l[lang][1]) + '</p></div></li>'
+  ).join('');
+  if (still) loop();
+}
+$('langBtn').addEventListener('click', () => {
+  lang = lang === 'ja' ? 'en' : 'ja';
+  try { localStorage.setItem('beg-lang', lang); } catch (e) {}
+  render();
+});
 
 // ===== ヘッダー：スクロールしたら背景を敷く =====
 const hdr = $('hdr'), onScroll = () => hdr.classList.toggle('solid', scrollY > 40);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+render();
 requestAnimationFrame(loop);
-if (still) loop();
 }
 </script>
 </body>
