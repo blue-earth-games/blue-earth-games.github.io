@@ -136,7 +136,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
 <footer>
   <div class="wrap">
     <span>© 2026 Blue Earth Games</span>
-    <nav aria-label="フッター"><a href="#works" data-i18n="nav.works">作品</a><a href="#journal" data-i18n="nav.log">記録</a><a href="#about" data-i18n="nav.about">運営者</a><a href="https://x.com/blueearth_dev">X</a><a href="https://ko-fi.com/blueearthgames">Ko-fi</a></nav>
+    <nav aria-label="フッター"><a href="#works" data-i18n="nav.works">作品</a><a href="#journal" data-i18n="nav.log">記録</a><a href="#about" data-i18n="nav.about">運営者</a><a href="https://x.com/blueearth_dev">X</a><a href="https://ko-fi.com/blueearthgames" data-i18n="nav.kofi">Ko-fi $1〜</a></nav>
   </div>
 </footer>
 
@@ -184,7 +184,7 @@ const LOG = [
 // ===== 画面の文言 =====
 const UI = {
   ja: {
-    'nav.works': '作品', 'nav.log': '記録', 'nav.about': '運営者', kicker: '最新作', play: '今すぐ遊ぶ', all: '作品一覧',
+    'nav.works': '作品', 'nav.log': '記録', 'nav.about': '運営者', 'nav.kofi': 'Ko-fi $1〜', kicker: '最新作', play: '今すぐ遊ぶ', all: '作品一覧',
     'h.works': '作品', 'h.log': '記録', 'h.about': '運営者', btnPlay: '遊ぶ', soonTag: '制作中', soon: '次の作品をつくっています',
     count: n => '全' + n + '作', released: ' 公開', toggle: 'EN', toggleLabel: 'Switch to English',
     about1: 'Blue Earth Games は、企画からプログラム、音楽までをひとりで手がける個人のゲーム制作です。インストール不要で、リンクを開けばすぐに遊べる作品をつくっています。',
@@ -192,7 +192,7 @@ const UI = {
     title: 'Blue Earth Games', playLabel: t => t + 'を遊ぶ', date: d => d.replace(/-/g, '.')
   },
   en: {
-    'nav.works': 'Works', 'nav.log': 'Journal', 'nav.about': 'About', kicker: 'New release', play: 'Play now', all: 'All works',
+    'nav.works': 'Works', 'nav.log': 'Journal', 'nav.about': 'About', 'nav.kofi': 'Ko-fi $1+', kicker: 'New release', play: 'Play now', all: 'All works',
     'h.works': 'Works', 'h.log': 'Journal', 'h.about': 'About', btnPlay: 'Play', soonTag: 'In progress', soon: 'The next game is on its way',
     count: n => n + (n > 1 ? ' titles' : ' title'), released: '', toggle: '日本語', toggleLabel: '日本語に切り替える',
     about1: 'Blue Earth Games is a one-person studio from Japan — design, code and music all made by one developer. Every game runs in your browser: no install, just open the link and play.',
