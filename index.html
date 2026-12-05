@@ -145,6 +145,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
 // ===== 作品データ：新しいゲームはここに1つ足すだけで目録に並ぶ（ja / en の両方を書く） =====
 const GAMES = [
   {
+    date: '2026-12-05', url: 'https://blue-earth-games.github.io/ramen/', art: 'ramen',
+    ja: {
+      title: 'ラーメン屋スロット', genre: '育成スロット',
+      lead: '1回まわせば、1年すすむ。きみのラーメン屋はどうなる？',
+      desc: 'スープ・麺・具・接客・経営・根性。六つのリールを回して、見習いから十二年で店を育てる。三年目に独立して味を選び、雑誌の取材とラーメンフェスを越えた先に、九つの結末が待っている。',
+      tags: ['ブラウザ', 'スマートフォン', '無料']
+    },
+    en: {
+      title: 'Ramen Shop Slot', genre: 'Slot-machine life sim',
+      lead: 'One spin, one year. What will your ramen shop become?',
+      desc: 'Soup, noodles, toppings, service, business, grit. Spin six reels to grow your shop over twelve years, from apprentice onward. Go solo in year 3 and pick your style, face a food magazine and Ramen Fest, and reach one of nine endings.',
+      tags: ['Browser', 'Mobile', 'Free']
+    }
+  },
+  {
     date: '2026-12-03', url: 'https://blue-earth-games.github.io/gururi/', art: 'drop',
     ja: {
       title: 'ぐるりドロップ', genre: '落ちものパズル',
@@ -176,6 +191,7 @@ const GAMES = [
   }
 ];
 const LOG = [
+  { date: '2026-12-05', ja: ['『ラーメン屋スロット』を公開', '1回まわせば1年すすむ、ラーメン屋の育成スロットです。日本語と英語に対応しています。'], en: ['Released Ramen Shop Slot', 'A slot-machine life sim where each spin is one year of running a ramen shop. Available in Japanese and English.'] },
   { date: '2026-12-03', ja: ['『ぐるりドロップ』を公開', '盤面ごと九十度回せる落ちものパズル。日本語と英語に対応しています。'], en: ['Released Gururi Drop', 'A falling-block puzzle where you can spin the whole board 90°. Available in Japanese and English.'] },
   { date: '2026-12-03', ja: ['X をはじめました', 'プレイ映像も公開しています。'], en: ['Started an X account', 'Gameplay videos are up there too.'] },
   { date: '2026-12-03', ja: ['『星屑シューター 極』をスマートフォンに対応', 'ホーム画面に追加すると全画面で遊べます。一度開けばオフラインでも動きます。'], en: ['Hoshikuzu Shooter now works on phones', 'Add it to your home screen to play full screen. Once opened, it even works offline.'] },
@@ -224,6 +240,23 @@ function drop(x, w, h, s, t, dim) {
   }
   x.restore(); x.globalAlpha = 1;
 }
+// 丼から麺が持ち上がり、湯気がのぼる絵（ラーメン屋スロット）
+function ramen(x, w, h, s, t, dim) {
+  const T = Math.PI * 2, cx = w * (dim ? .7 : .62), cy = h * .62, R = Math.min(w, h) * (dim ? .26 : .32);
+  for (let i = 0; i < 3; i++) {
+    const ph = (t * .6 + i * 40) % 120, a = Math.sin(ph / 120 * Math.PI);
+    x.globalAlpha = .5 * a; x.strokeStyle = '#ece8e1'; x.lineWidth = 3 * s; x.beginPath();
+    for (let k = 0; k <= 20; k++) { const yy = cy - R * .5 - k * 4 * s - ph * .6 * s, xx = cx + (i - 1) * R * .45 + Math.sin(k * .5 + t * .05 + i) * 8 * s; k ? x.lineTo(xx, yy) : x.moveTo(xx, yy); }
+    x.stroke();
+  }
+  const lift = (Math.sin(t * .03) + 1) / 2;
+  x.globalAlpha = .95; x.strokeStyle = '#ece8e1'; x.lineWidth = 3 * s;
+  for (let i = 0; i < 4; i++) { const nx = cx + R * .2 + i * 6 * s; x.beginPath(); x.moveTo(nx, cy - R * .15); x.bezierCurveTo(nx - 10 * s, cy - R * .5 * lift - 20 * s, nx + 10 * s, cy - R * .9 * lift - 30 * s, nx + 4 * s, cy - R * 1.2 * lift - 30 * s); x.stroke(); }
+  x.strokeStyle = '#3d6bff'; x.lineWidth = 6 * s; x.lineCap = 'round'; x.beginPath(); x.moveTo(cx + R * .1, cy - R * 1.25 * lift - 60 * s); x.lineTo(cx + R * 1.1, cy - R * 1.5 * lift - 110 * s); x.stroke();
+  x.globalAlpha = .2; x.fillStyle = '#3d6bff'; x.beginPath(); x.ellipse(cx, cy - R * .15, R * 1.05, R * .2, 0, 0, T); x.fill();
+  x.globalAlpha = .95; x.fillStyle = '#3d6bff'; x.beginPath(); x.moveTo(cx - R * 1.1, cy - R * .15); x.lineTo(cx + R * 1.1, cy - R * .15); x.quadraticCurveTo(cx + R, cy + R * .9, cx, cy + R * .9); x.quadraticCurveTo(cx - R, cy + R * .9, cx - R * 1.1, cy - R * .15); x.fill();
+  x.globalAlpha = 1; x.lineCap = 'butt';
+}
 function draw(a) {
   const cv = a.cv, r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
   const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
@@ -231,6 +264,7 @@ function draw(a) {
   const x = cv.getContext('2d'), T = Math.PI * 2, s = Math.min(w, h * 1.6) / 520, t = a.t;
   x.fillStyle = '#050507'; x.fillRect(0, 0, w, h);
   if (a.kind === 'drop') { drop(x, w, h, s, t, a.dim); return; }
+  if (a.kind === 'ramen') { ramen(x, w, h, s, t, a.dim); return; }
   const cx = w * (a.dim ? .7 : .6), cy = h * .4;
   for (let arm = 0; arm < 10; arm++) for (let k = 0; k < 34; k++) {
     const dir = arm < 5 ? 1 : -1, ang = dir * (t * .012 - k * .1) + arm * T / 5 + (arm < 5 ? 0 : .3), rad = (24 + k * 15) * s;
