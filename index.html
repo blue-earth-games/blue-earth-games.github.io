@@ -147,15 +147,15 @@ const GAMES = [
   {
     date: '2026-12-05', url: 'https://blue-earth-games.github.io/ramen/', art: 'ramen',
     ja: {
-      title: 'ラーメン屋スロット', genre: '育成スロット',
-      lead: '1回まわせば、1年すすむ。きみのラーメン屋はどうなる？',
-      desc: 'スープ・麺・具・接客・経営・根性。六つのリールを回して、見習いから十二年で店を育てる。三年目に独立して味を選び、雑誌の取材とラーメンフェスを越えた先に、九つの結末が待っている。',
+      title: 'マシマシ・スロット', genre: '二郎系 育成スロット',
+      lead: 'ニンニク入れますか？ 1回まわせば、1年すすむ。',
+      desc: 'ワシワシ度、ブタの厚み、ヤサイの標高、乳化度、コールさばき、中毒性。六つのリールを回すだけで、二郎系ラーメン屋の十二年が進む。マシ、マシマシ、全マシの演出を越えて、天地返しのあとに九つの結末が待っている。',
       tags: ['ブラウザ', 'スマートフォン', '無料']
     },
     en: {
-      title: 'Ramen Shop Slot', genre: 'Slot-machine life sim',
-      lead: 'One spin, one year. What will your ramen shop become?',
-      desc: 'Soup, noodles, toppings, service, business, grit. Spin six reels to grow your shop over twelve years, from apprentice onward. Go solo in year 3 and pick your style, face a food magazine and Ramen Fest, and reach one of nine endings.',
+      title: 'Mashimashi Slot', genre: 'Jiro-style ramen slot',
+      lead: 'Garlic with that? One spin, one year.',
+      desc: 'Noodle chew, pork thickness, veggie height, soup richness, call handling, addictiveness. Just spin six reels to run a Jiro-style ramen shop for twelve years. Hit MASHI, MASHIMASHI and EVERYTHING EXTRA, flip the bowl, and reach one of nine endings.',
       tags: ['Browser', 'Mobile', 'Free']
     }
   },
@@ -191,7 +191,7 @@ const GAMES = [
   }
 ];
 const LOG = [
-  { date: '2026-12-05', ja: ['『ラーメン屋スロット』を公開', '1回まわせば1年すすむ、ラーメン屋の育成スロットです。日本語と英語に対応しています。'], en: ['Released Ramen Shop Slot', 'A slot-machine life sim where each spin is one year of running a ramen shop. Available in Japanese and English.'] },
+  { date: '2026-12-05', ja: ['『マシマシ・スロット』を公開', '1回まわせば1年すすむ、二郎系ラーメン屋の育成スロットです。日本語と英語に対応しています。'], en: ['Released Mashimashi Slot', 'A slot-machine life sim about running a Jiro-style ramen shop, one spin per year. Available in Japanese and English.'] },
   { date: '2026-12-03', ja: ['『ぐるりドロップ』を公開', '盤面ごと九十度回せる落ちものパズル。日本語と英語に対応しています。'], en: ['Released Gururi Drop', 'A falling-block puzzle where you can spin the whole board 90°. Available in Japanese and English.'] },
   { date: '2026-12-03', ja: ['X をはじめました', 'プレイ映像も公開しています。'], en: ['Started an X account', 'Gameplay videos are up there too.'] },
   { date: '2026-12-03', ja: ['『星屑シューター 極』をスマートフォンに対応', 'ホーム画面に追加すると全画面で遊べます。一度開けばオフラインでも動きます。'], en: ['Hoshikuzu Shooter now works on phones', 'Add it to your home screen to play full screen. Once opened, it even works offline.'] },
@@ -240,7 +240,7 @@ function drop(x, w, h, s, t, dim) {
   }
   x.restore(); x.globalAlpha = 1;
 }
-// 丼から麺が持ち上がり、湯気がのぼる絵（ラーメン屋スロット）
+// 丼から麺が持ち上がり、湯気がのぼる絵（マシマシ・スロット）
 function ramen(x, w, h, s, t, dim) {
   const T = Math.PI * 2, cx = w * (dim ? .7 : .62), cy = h * .62, R = Math.min(w, h) * (dim ? .26 : .32);
   for (let i = 0; i < 3; i++) {
