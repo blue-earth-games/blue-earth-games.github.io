@@ -145,6 +145,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
 // ===== 作品データ：新しいゲームはここに1つ足すだけで目録に並ぶ（ja / en の両方を書く） =====
 const GAMES = [
   {
+    date: '2026-12-07', url: 'https://blue-earth-games.github.io/planet/', art: 'planet',
+    ja: {
+      title: 'ちいさな惑星づくり', genre: '星を育てる放置ゲーム',
+      lead: '灰色の岩の玉を、青い星に。',
+      desc: '何もない岩の玉に、マグマ、大気、雨、雲、草、森、魚、動物を足していく放置ゲーム。進化するたびに星の見た目が変わり、海が広がり、陸が緑に染まっていく。九つの進化を終えると、水と緑と命にあふれた青い星「Blue Earth」が完成。星の種を持って新しい星へ旅立てば、形のちがう星をまた一から育てられる。流れ星、実績、星の図鑑つき。',
+      tags: ['ブラウザ', 'スマートフォン', '無料']
+    },
+    en: {
+      title: 'Tiny Planet Maker', genre: 'Idle planet-growing game',
+      lead: 'Turn a gray ball of rock into a blue planet.',
+      desc: 'An idle game where you add magma, air, rain, clouds, grass, forests, fish and animals to a lifeless rock. Every evolution changes how the planet looks: the seas spread and the land turns green. Finish all nine and your world becomes a Blue Earth, full of water, green and life. Then take your star seeds to a new planet with different continents and grow it from scratch. Shooting stars, achievements and a planet gallery included.',
+      tags: ['Browser', 'Mobile', 'Free']
+    }
+  },
+  {
     date: '2026-12-07', url: 'https://blue-earth-games.github.io/blackhole/', art: 'blackhole',
     ja: {
       title: '暴食のブラックホール', genre: '放置・クリッカー',
@@ -206,6 +221,7 @@ const GAMES = [
   }
 ];
 const LOG = [
+  { date: '2026-12-07', ja: ['『ちいさな惑星づくり』を公開', '灰色の岩の玉に水や草や命を足して、青い星「Blue Earth」に育てる放置ゲーム。日本語と英語に対応しています。'], en: ['Released Tiny Planet Maker', 'An idle game where you grow a gray rock into a blue planet, a Blue Earth, by adding water, grass and life. Available in Japanese and English.'] },
   { date: '2026-12-07', ja: ['『暴食のブラックホール』を公開', '成長していく惑星や都市、銀河をぜんぶ飲みこむ放置・クリッカーゲーム。転生と実績つき。日本語と英語に対応しています。'], en: ['Released Hungry Black Hole', 'An idle clicker where you swallow growing planets, cities and galaxies. Includes rebirths and achievements. Available in Japanese and English.'] },
   { date: '2026-12-05', ja: ['『マシマシ・スロット』を更新', 'Blenderで作った7種類の丼、派手なカットイン、病気とライバルのストーリー、24杯モードを追加しました。'], en: ['Updated Mashimashi Slot', 'Added seven bowls made in Blender, flashier cut-ins, a story with sickness and a rival, and a 24-bowl mode.'] },
   { date: '2026-12-05', ja: ['『マシマシ・スロット』を公開', '二郎系の大食いスロット。何グラム食べきれるかを競います。日本語と英語に対応しています。'], en: ['Released Mashimashi Slot', 'A Jiro-style eating-challenge slot where you compete on how many grams you can finish. Available in Japanese and English.'] },
@@ -293,12 +309,38 @@ function blackhole(x, w, h, s, t, dim) {
   }
   x.globalAlpha = 1;
 }
+// 岩の玉が、海と陸と雲のある青い星になって回る絵（ちいさな惑星づくり）
+function planet(x, w, h, s, t, dim) {
+  const T = Math.PI * 2, cx = w * (dim ? .7 : .62), cy = h * .5, R = Math.min(w, h) * (dim ? .26 : .32);
+  const g = x.createRadialGradient(cx, cy, R * .9, cx, cy, R * 1.35); g.addColorStop(0, '#3d6bff55'); g.addColorStop(1, '#3d6bff00');
+  x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R * 1.35, 0, T); x.fill();
+  const ma = t * .01, mx = cx + Math.cos(ma) * R * 1.7, my = cy + Math.sin(ma) * R * .35, front = Math.sin(ma) > 0;
+  const moon = () => { x.globalAlpha = .9; x.fillStyle = '#ece8e1'; x.beginPath(); x.arc(mx, my, R * .12, 0, T); x.fill(); x.globalAlpha = 1; };
+  if (!front) moon();
+  x.save(); x.beginPath(); x.arc(cx, cy, R, 0, T); x.clip();
+  x.fillStyle = '#3d6bff'; x.fillRect(cx - R, cy - R, R * 2, R * 2);
+  const land = [[0, -.35, .42, .28], [.9, .25, .5, .32], [1.8, -.05, .35, .22], [2.6, .45, .3, .18], [3.4, -.5, .38, .2], [4.3, .1, .45, .3], [5.3, -.25, .3, .2]];
+  for (const [lo, la, rw, rh] of land) {
+    const a = lo + t * .006, z = Math.cos(a); if (z < -.1) continue;
+    const px = cx + Math.sin(a) * R * Math.cos(la), py = cy + la * R, sq = Math.max(.15, z);
+    x.globalAlpha = .85; x.fillStyle = '#ece8e1'; x.beginPath(); x.ellipse(px, py, rw * R * sq, rh * R, 0, 0, T); x.fill();
+  }
+  for (let i = 0; i < 5; i++) {
+    const a = i * 1.3 + t * .01, z = Math.cos(a); if (z < 0) continue;
+    const px = cx + Math.sin(a) * R * .9, py = cy + (i % 3 - 1) * R * .45;
+    x.globalAlpha = .35 * z; x.fillStyle = '#ffffff'; x.beginPath(); x.ellipse(px, py, R * .28 * z, R * .06, 0, 0, T); x.fill();
+  }
+  x.globalAlpha = 1; const sh = x.createRadialGradient(cx - R * .4, cy - R * .4, R * .2, cx, cy, R * 1.05); sh.addColorStop(0, '#00000000'); sh.addColorStop(1, '#050507cc');
+  x.fillStyle = sh; x.fillRect(cx - R, cy - R, R * 2, R * 2); x.restore();
+  if (front) moon();
+}
 function draw(a) {
   const cv = a.cv, r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
   const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   const x = cv.getContext('2d'), T = Math.PI * 2, s = Math.min(w, h * 1.6) / 520, t = a.t;
   x.fillStyle = '#050507'; x.fillRect(0, 0, w, h);
+  if (a.kind === 'planet') { planet(x, w, h, s, t, a.dim); return; }
   if (a.kind === 'drop') { drop(x, w, h, s, t, a.dim); return; }
   if (a.kind === 'ramen') { ramen(x, w, h, s, t, a.dim); return; }
   if (a.kind === 'blackhole') { blackhole(x, w, h, s, t, a.dim); return; }
