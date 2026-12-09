@@ -145,6 +145,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
 // ===== 作品データ：新しいゲームはここに1つ足すだけで目録に並ぶ（ja / en の両方を書く） =====
 const GAMES = [
   {
+    date: '2026-12-09', url: 'https://blue-earth-games.github.io/amayoke/', art: 'rain',
+    ja: {
+      title: '雨よけ自転車', genre: '一人称3Dのよけゲー',
+      lead: '傘はない。雨粒を、ぜんぶよけて帰れ。',
+      desc: '雨の街を自転車で走りながら、空から落ちてくる雨粒を1粒ずつよけていく一人称の3Dゲーム。地面に浮かぶ影の輪が濃くなった場所に、もうすぐ雨粒が落ちてくる。対向車や路上駐車の車にも気をつけて、曲がりくねった約1.5kmのコースを走りきろう。ゴールに近づくほど雨は本降りに。3回あたるとずぶ濡れでゲームオーバー、1粒もあたらなければパーフェクト。鳴らせるベル、実績つき。',
+      tags: ['ブラウザ', 'スマートフォン', '無料']
+    },
+    en: {
+      title: 'Rain Dodge Bike', genre: 'First-person 3D dodger',
+      lead: 'No umbrella. Dodge every raindrop on the way home.',
+      desc: 'A first-person 3D game where you ride your bike through a rainy town and dodge the raindrops one by one. Where a shadow ring darkens on the road, a drop is about to land. Watch out for oncoming and parked cars as you ride a winding 1.5 km course, while the rain gets heavier the closer you get to the goal. Get hit three times and you are soaked; finish without a single drop for a Perfect. With a bell you can ring and achievements.',
+      tags: ['Browser', 'Mobile', 'Free']
+    }
+  },
+  {
     date: '2026-12-07', url: 'https://blue-earth-games.github.io/planet/', art: 'planet',
     ja: {
       title: 'ちいさな惑星づくり', genre: '星を育てる放置ゲーム',
@@ -221,6 +236,7 @@ const GAMES = [
   }
 ];
 const LOG = [
+  { date: '2026-12-09', ja: ['『雨よけ自転車』を公開', '自転車で雨の街を走りながら、雨粒を全部よけてゴールを目指す一人称の3Dゲーム。日本語と英語に対応しています。'], en: ['Released Rain Dodge Bike', 'A first-person 3D game where you ride through a rainy town and dodge every raindrop. Available in Japanese and English.'] },
   { date: '2026-12-07', ja: ['『ちいさな惑星づくり』を公開', '灰色の岩の玉に水や草や命を足して、青い星「Blue Earth」に育てる放置ゲーム。日本語と英語に対応しています。'], en: ['Released Tiny Planet Maker', 'An idle game where you grow a gray rock into a blue planet, a Blue Earth, by adding water, grass and life. Available in Japanese and English.'] },
   { date: '2026-12-07', ja: ['『暴食のブラックホール』を公開', '成長していく惑星や都市、銀河をぜんぶ飲みこむ放置・クリッカーゲーム。転生と実績つき。日本語と英語に対応しています。'], en: ['Released Hungry Black Hole', 'An idle clicker where you swallow growing planets, cities and galaxies. Includes rebirths and achievements. Available in Japanese and English.'] },
   { date: '2026-12-05', ja: ['『マシマシ・スロット』を更新', 'Blenderで作った7種類の丼、派手なカットイン、病気とライバルのストーリー、24杯モードを追加しました。'], en: ['Updated Mashimashi Slot', 'Added seven bowls made in Blender, flashier cut-ins, a story with sickness and a rival, and a 24-bowl mode.'] },
@@ -309,6 +325,17 @@ function blackhole(x, w, h, s, t, dim) {
   }
   x.globalAlpha = 1;
 }
+// 雨粒が落ち、地面の影の輪が濃くなっていく絵（雨よけ自転車）
+function rain(x, w, h, s, t, dim) {
+  const T = Math.PI * 2, gy = h * .78, x0 = w * (dim ? .45 : .3);
+  x.globalAlpha = .25; x.strokeStyle = '#ece8e1'; x.lineWidth = 2 * s; x.beginPath(); x.moveTo(x0, gy); x.lineTo(w, gy); x.stroke();
+  for (let i = 0; i < 9; i++) {
+    const ph = ((t * .006 + i * .37) % 1), px = x0 + ((i * 97) % 100) / 100 * (w - x0) * .95 + 10 * s, py = gy - (1 - ph) * h * .75;
+    x.globalAlpha = .15 + .6 * ph; x.strokeStyle = '#3d6bff'; x.lineWidth = 2.5 * s; x.beginPath(); x.ellipse(px, gy, 22 * s, 6 * s, 0, 0, T); x.stroke();
+    x.globalAlpha = .95; x.fillStyle = i % 3 ? '#ece8e1' : '#3d6bff'; x.beginPath(); x.ellipse(px, py, 5 * s, 12 * s, 0, 0, T); x.fill();
+  }
+  x.globalAlpha = 1;
+}
 // 岩の玉が、海と陸と雲のある青い星になって回る絵（ちいさな惑星づくり）
 function planet(x, w, h, s, t, dim) {
   const T = Math.PI * 2, cx = w * (dim ? .7 : .62), cy = h * .5, R = Math.min(w, h) * (dim ? .26 : .32);
@@ -340,6 +367,7 @@ function draw(a) {
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   const x = cv.getContext('2d'), T = Math.PI * 2, s = Math.min(w, h * 1.6) / 520, t = a.t;
   x.fillStyle = '#050507'; x.fillRect(0, 0, w, h);
+  if (a.kind === 'rain') { rain(x, w, h, s, t, a.dim); return; }
   if (a.kind === 'planet') { planet(x, w, h, s, t, a.dim); return; }
   if (a.kind === 'drop') { drop(x, w, h, s, t, a.dim); return; }
   if (a.kind === 'ramen') { ramen(x, w, h, s, t, a.dim); return; }
