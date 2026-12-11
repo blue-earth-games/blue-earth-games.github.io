@@ -37,7 +37,10 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .hright{display:flex;align-items:center;gap:clamp(14px,3vw,36px)}
 .lang{min-height:36px;padding:0 12px;background:transparent;color:var(--ink);border:1px solid #ece8e166;font:700 13px "BIZ UDPGothic",sans-serif;cursor:pointer;letter-spacing:.06em}
 .lang:hover{border-color:var(--ink)}
-.support{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;background:var(--blue);color:#fff;text-decoration:none;font:700 13px "BIZ UDPGothic",sans-serif;letter-spacing:.06em;white-space:nowrap;transition:background .2s}
+.support{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;background:var(--blue);color:#fff;text-decoration:none;font:700 13px "BIZ UDPGothic",sans-serif;letter-spacing:.06em;white-space:nowrap;flex-shrink:0;transition:background .2s}
+.support::after{content:"\00a0$1〜"}
+html[lang=en] .support::after{content:"\00a0$1+"}
+.lang{flex-shrink:0}
 .support:hover{background:#5a82ff}
 .support:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .lang:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
@@ -87,8 +90,8 @@ h2 small{display:block;font:700 13px "BIZ UDPGothic",sans-serif;color:var(--dim)
 footer{border-top:1px solid var(--rule);padding:36px 0 48px;color:var(--dim);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
 @media(max-width:760px){.work{grid-template-columns:minmax(0,1fr)}.log li{grid-template-columns:minmax(0,1fr);gap:4px}.sec{grid-template-columns:minmax(0,1fr);gap:28px}h2{writing-mode:horizontal-tb;letter-spacing:.08em;border-left:0;border-top:4px solid var(--blue);padding:14px 0 0}h2 small{display:inline;margin:0 0 0 12px}}
-@media(max-width:420px){.hright{gap:10px}.support{padding:0 10px}nav{gap:14px}nav a{font-size:13px}.logo{font-size:17px}}
-@media(max-width:600px){.hright nav{display:none}}
+@media(max-width:420px){.hright{gap:8px}.support,.lang{padding:0 8px;letter-spacing:0}nav{gap:14px}nav a{font-size:13px}.logo{font-size:15px;gap:8px}}
+@media(max-width:600px){.hright nav{display:none}html[lang] .support::after{content:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot canvas{transition:none}}
 </style>
 </head>
@@ -96,7 +99,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
 <header id="hdr">
   <div class="wrap">
     <a class="logo" href="#top"><i></i>Blue Earth Games</a>
-    <div class="hright"><nav aria-label="メイン"><a href="#works" data-i18n="nav.works">作品</a><a href="#journal" data-i18n="nav.log">記録</a><a href="#about" data-i18n="nav.about">運営者</a></nav><a class="support" href="https://ko-fi.com/blueearthgames" target="_blank" rel="noopener" data-i18n="nav.support">♥ 応援する $1〜</a><button class="lang" id="langBtn" type="button">EN</button></div>
+    <div class="hright"><nav aria-label="メイン"><a href="#works" data-i18n="nav.works">作品</a><a href="#journal" data-i18n="nav.log">記録</a><a href="#about" data-i18n="nav.about">運営者</a></nav><a class="support" href="https://ko-fi.com/blueearthgames" target="_blank" rel="noopener" data-i18n="nav.support">♥ 応援する</a><button class="lang" id="langBtn" type="button">EN</button></div>
   </div>
 </header>
 
@@ -252,7 +255,7 @@ const LOG = [
 // ===== 画面の文言 =====
 const UI = {
   ja: {
-    'nav.works': '作品', 'nav.log': '記録', 'nav.about': '運営者', 'nav.kofi': 'Ko-fi $1〜', 'nav.support': '♥ 応援する $1〜', kicker: '最新作', play: '今すぐ遊ぶ', all: '作品一覧',
+    'nav.works': '作品', 'nav.log': '記録', 'nav.about': '運営者', 'nav.kofi': 'Ko-fi $1〜', 'nav.support': '♥ 応援する', kicker: '最新作', play: '今すぐ遊ぶ', all: '作品一覧',
     'h.works': '作品', 'h.log': '記録', 'h.about': '運営者', btnPlay: '遊ぶ', soonTag: '制作中', soon: '次の作品をつくっています',
     count: n => '全' + n + '作', released: ' 公開', toggle: 'EN', toggleLabel: 'Switch to English',
     about1: 'Blue Earth Games は、企画からプログラム、音楽までをひとりで手がける個人のゲーム制作です。インストール不要で、リンクを開けばすぐに遊べる作品をつくっています。',
@@ -260,9 +263,9 @@ const UI = {
     title: 'Blue Earth Games', playLabel: t => t + 'を遊ぶ', date: d => d.replace(/-/g, '.')
   },
   en: {
-    'nav.works': 'Works', 'nav.log': 'Journal', 'nav.about': 'About', 'nav.kofi': 'Ko-fi $1+', 'nav.support': '♥ Support $1+', kicker: 'New release', play: 'Play now', all: 'All works',
+    'nav.works': 'Works', 'nav.log': 'Journal', 'nav.about': 'About', 'nav.kofi': 'Ko-fi $1+', 'nav.support': '♥ Support', kicker: 'New release', play: 'Play now', all: 'All works',
     'h.works': 'Works', 'h.log': 'Journal', 'h.about': 'About', btnPlay: 'Play', soonTag: 'In progress', soon: 'The next game is on its way',
-    count: n => n + (n > 1 ? ' titles' : ' title'), released: '', toggle: '日本語', toggleLabel: '日本語に切り替える',
+    count: n => n + (n > 1 ? ' titles' : ' title'), released: '', toggle: 'JA', toggleLabel: '日本語に切り替える',
     about1: 'Blue Earth Games is a one-person studio from Japan — design, code and music all made by one developer. Every game runs in your browser: no install, just open the link and play.',
     about2: 'News about new games is posted on X at <a href="https://x.com/blueearth_dev">@blueearth_dev</a>. If you enjoy the games, you can support the next one on <a href="https://ko-fi.com/blueearthgames">Ko-fi</a> ($1+).',
     title: 'Blue Earth Games', playLabel: t => 'Play ' + t,
