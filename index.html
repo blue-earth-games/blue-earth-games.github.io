@@ -151,6 +151,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
 // ===== 作品データ：新しいゲームはここに1つ足すだけで目録に並ぶ（ja / en の両方を書く） =====
 const GAMES = [
   {
+    date: '2026-12-29', url: 'https://blue-earth-games.github.io/yonaka/', art: 'yonaka',
+    ja: {
+      title: 'よなかのかえりみち', genre: '一人称のホラー',
+      lead: 'ふりむけば、とまる。でも、こわさが たまる。',
+      desc: '真夜中のトイレの電気を消して、まっくらな古い家の中をふとんまで帰る一人称のホラーゲーム。うしろから、あなたの足あとをたどって何かがついてくる。ふりむいて見ているあいだは止まるけれど、見ているほど怖さがたまり、満タンになると足がすくむ。障子の月あかりや行灯のそばでは少し落ちつける。毎晩ふとんは少しずつ遠くなり、家のどこかに違和感がひとつ。血や暴力の表現はなく、暗さと音と気配で怖がらせる。全5夜、記録と称号つき。イヤホン推奨。',
+      tags: ['ブラウザ', 'スマートフォン', '無料']
+    },
+    en: {
+      title: 'The Walk Back at Midnight', genre: 'First-person horror',
+      lead: 'Look back and it stops. But the fear keeps building.',
+      desc: 'A first-person horror game: switch off the bathroom light at midnight and walk back to your futon through a pitch-dark old Japanese house. Something follows your footsteps. It stops while you look at it, but every look builds your fear, and when it fills up your legs freeze. Moonlit paper screens and paper lanterns help you calm down. Each night your futon is a little farther away, and something in the house is slightly wrong. No blood or violence, only darkness, sound and presence. Five nights, with records and titles. Headphones recommended.',
+      tags: ['Browser', 'Mobile', 'Free']
+    }
+  },
+  {
     date: '2026-12-09', url: 'https://blue-earth-games.github.io/amayoke/', art: 'rain',
     ja: {
       title: '雨よけ自転車', genre: '一人称3Dのよけゲー',
@@ -242,6 +257,7 @@ const GAMES = [
   }
 ];
 const LOG = [
+  { date: '2026-12-29', ja: ['『よなかのかえりみち』を公開', '真夜中のトイレから、暗い家の中をふとんまで帰る一人称のホラーゲーム。日本語と英語に対応しています。'], en: ['Released The Walk Back at Midnight', 'A first-person horror game where you walk back from the bathroom to your futon through a dark house at midnight. Available in Japanese and English.'] },
   { date: '2026-12-09', ja: ['『雨よけ自転車』を公開', '自転車で雨の街を走りながら、雨粒を全部よけてゴールを目指す一人称の3Dゲーム。日本語と英語に対応しています。'], en: ['Released Rain Dodge Bike', 'A first-person 3D game where you ride through a rainy town and dodge every raindrop. Available in Japanese and English.'] },
   { date: '2026-12-07', ja: ['『ちいさな惑星づくり』を公開', '灰色の岩の玉に水や草や命を足して、青い星「Blue Earth」に育てる放置ゲーム。日本語と英語に対応しています。'], en: ['Released Tiny Planet Maker', 'An idle game where you grow a gray rock into a blue planet, a Blue Earth, by adding water, grass and life. Available in Japanese and English.'] },
   { date: '2026-12-07', ja: ['『暴食のブラックホール』を公開', '成長していく惑星や都市、銀河をぜんぶ飲みこむ放置・クリッカーゲーム。転生と実績つき。日本語と英語に対応しています。'], en: ['Released Hungry Black Hole', 'An idle clicker where you swallow growing planets, cities and galaxies. Includes rebirths and achievements. Available in Japanese and English.'] },
@@ -331,6 +347,16 @@ function blackhole(x, w, h, s, t, dim) {
   }
   x.globalAlpha = 1;
 }
+// 暗がりに行灯がともり、奥でふたつの目がまたたく絵（よなかのかえりみち）
+function yonaka(x, w, h, s, t, dim) {
+  const T = Math.PI * 2, lx = w * (dim ? .72 : .66), ly = h * .62, g = x.createRadialGradient(lx, ly, 0, lx, ly, 200 * s);
+  g.addColorStop(0, 'rgba(255,170,80,.45)'); g.addColorStop(1, 'rgba(255,170,80,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.fillStyle = '#ffcd8c'; x.fillRect(lx - 20 * s, ly - 26 * s, 40 * s, 52 * s);
+  x.strokeStyle = '#3c2c1e'; x.lineWidth = 4 * s; x.strokeRect(lx - 20 * s, ly - 26 * s, 40 * s, 52 * s);
+  x.beginPath(); x.moveTo(lx - 20 * s, ly); x.lineTo(lx + 20 * s, ly); x.stroke();
+  const ex = w * (dim ? .88 : .86), ey = h * .3, open = (t % 260) > 8;
+  if (open) { x.fillStyle = 'rgba(215,222,255,.85)'; x.beginPath(); x.ellipse(ex - 12 * s, ey, 5 * s, 3 * s, 0, 0, T); x.ellipse(ex + 12 * s, ey, 5 * s, 3 * s, 0, 0, T); x.fill(); }
+}
 // 雨粒が落ち、地面の影の輪が濃くなっていく絵（雨よけ自転車）
 function rain(x, w, h, s, t, dim) {
   const T = Math.PI * 2, gy = h * .78, x0 = w * (dim ? .45 : .3);
@@ -373,6 +399,7 @@ function draw(a) {
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   const x = cv.getContext('2d'), T = Math.PI * 2, s = Math.min(w, h * 1.6) / 520, t = a.t;
   x.fillStyle = '#050507'; x.fillRect(0, 0, w, h);
+  if (a.kind === 'yonaka') { yonaka(x, w, h, s, t, a.dim); return; }
   if (a.kind === 'rain') { rain(x, w, h, s, t, a.dim); return; }
   if (a.kind === 'planet') { planet(x, w, h, s, t, a.dim); return; }
   if (a.kind === 'drop') { drop(x, w, h, s, t, a.dim); return; }
