@@ -151,6 +151,81 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
 // ===== 作品データ：新しいゲームはここに1つ足すだけで目録に並ぶ（ja / en の両方を書く） =====
 const GAMES = [
   {
+    date: '2027-01-01', url: 'https://blue-earth-games.github.io/dondon-tsuri/', art: 'fish',
+    ja: {
+      title: 'どんどん釣り', genre: 'タイミングアクション（釣り）',
+      lead: 'しずかな釣りが、1匹ごとに暴走していく。',
+      desc: '緑のところでタップして竿を引く、かんたんな釣りゲーム。でも1匹釣るたびに、魚をぬすむカモメ、魚をまとめて浮かせる爆弾、倍か0かの賭け、サメ、嵐、空から降る魚と、どんどんおかしくなっていく。湖から深淵まで6ステージ、1回3分。目標金額をこえると次のステージが開き、最後には各ステージのヌシが現れる。星とベスト記録つき。',
+      tags: ['ブラウザ', 'スマートフォン', '無料']
+    },
+    en: {
+      title: 'Fishing Gone Wild', genre: 'Timing action (fishing)',
+      lead: 'A quiet fishing trip that gets wilder with every catch.',
+      desc: 'A simple fishing game: tap in the green zone to reel in. But with every catch things get stranger: fish-stealing seagulls, bombs that float up whole schools, double-or-nothing bets, sharks, storms and fish raining from the sky. Six stages from a lake to the abyss, three minutes each. Beat the target to unlock the next stage, where a legendary fish waits at the end. With stars and best records.',
+      tags: ['Browser', 'Mobile', 'Free']
+    }
+  },
+  {
+    date: '2027-01-01', url: 'https://blue-earth-games.github.io/tamaotoshi/', art: 'bounce',
+    ja: {
+      title: 'たまおとし防衛', genre: '反射アクション・ローグライト',
+      lead: 'はね返せ。画面を玉だらけにして、城をまもれ。',
+      desc: '下からねらって玉を撃ち、壁ではね返して、おりてくるブロックの敵から城をまもるゲーム。レベルアップのたびに17種の強化から1つ選び、貫通、爆発、分裂、いなずまを重ねて画面を玉だらけに。固いブロック、回復する敵、動く氷の壁など、しかけとボスがちがう6ステージ。星は全部で18こ。',
+      tags: ['ブラウザ', 'スマートフォン', '無料']
+    },
+    en: {
+      title: 'Bounce Keep', genre: 'Bounce action roguelite',
+      lead: 'Bounce it back. Fill the screen with balls and hold the keep.',
+      desc: 'Aim from the bottom, fire balls, bank them off the walls and break the block monsters marching down on your castle. Every level-up lets you pick one of 17 upgrades: pierce, explode, split, lightning, and stack them until the screen is full of balls. Six stages with their own tricks and bosses, like armored blocks, healers and sliding ice walls. 18 stars to collect.',
+      tags: ['Browser', 'Mobile', 'Free']
+    }
+  },
+  {
+    date: '2027-01-01', url: 'https://blue-earth-games.github.io/sanpun-fuda/', art: 'cards',
+    ja: {
+      title: '三分ダンジョン札', genre: 'カード戦闘ローグライト',
+      lead: '敵の次の手を読んで、攻めるか守るか。',
+      desc: '1ステージ3〜5分のカード戦闘ローグライト。敵は次の行動を予告してくる。手札から攻撃・防御・特殊のカードを出して戦い、勝つたびに3枚から1枚を選んでデッキに足す。分かれ道では休憩所、鍛冶屋、宝箱、強敵から進む先を選ぶ。森・洞くつ・沼・城・火山の5つのダンジョンに、敵20体とカード30種。',
+      tags: ['ブラウザ', 'スマートフォン', '無料']
+    },
+    en: {
+      title: 'Three-Minute Dungeon Cards', genre: 'Deck-building roguelite',
+      lead: "Read the enemy's next move, then strike or defend.",
+      desc: 'A card-battle roguelite in three-to-five-minute stages. Enemies show their next move, so you play attack, block and skill cards to answer it, and after every win you add one of three new cards to your deck. At each fork, choose a campfire, a smithy, a chest or an elite fight. Five dungeons, from forest to volcano, with 20 enemies and 30 cards.',
+      tags: ['Browser', 'Mobile', 'Free']
+    }
+  },
+  {
+    date: '2027-01-01', url: 'https://blue-earth-games.github.io/irokakure/', art: 'hide',
+    ja: {
+      title: 'いろかくれ', genre: 'かくれんぼ・カジュアル',
+      lead: '体の色を塗りかえて、部屋にまぎれろ。',
+      desc: '小さなブロックになって、色とりどりの部屋で隠れ場所を選び、体の色を塗り替えてまぎれる1人用のかくれんぼ。30秒たつと、鬼がライトで部屋を照らして探しにくる。まわりの色に近いほど見つかりにくい。ラウンドが進むほど部屋は複雑に。何ラウンド生き残れるか。実績つき。',
+      tags: ['ブラウザ', 'スマートフォン', '無料']
+    },
+    en: {
+      title: 'Hue Hide', genre: 'Hide-and-seek / casual',
+      lead: 'Repaint yourself and blend into the room.',
+      desc: "A single-player hide-and-seek game. You are a little block in a colorful room: pick a hiding spot and repaint yourself to blend in. After 30 seconds the seeker sweeps the room with a flashlight, and the closer your color matches, the harder you are to spot. Rooms get trickier every round. How many rounds can you survive? With achievements.",
+      tags: ['Browser', 'Mobile', 'Free']
+    }
+  },
+  {
+    date: '2027-01-01', url: 'https://blue-earth-games.github.io/yajirushi-nuke/', art: 'arrows',
+    ja: {
+      title: 'やじるしぬけ', genre: 'パズル',
+      lead: 'ぶつからない順番を見つけて、全部抜け。',
+      desc: '矢印のブロックをタップすると、その向きにすべって盤の外へ抜ける。途中にほかのブロックがあるとぶつかってミス。ぶつからない順番を見つけて、全部抜けばクリア。面はその場で作られ、必ず解ける。進むほど盤が大きくなる。1面30秒ほど、ライフは3つ。実績つき。',
+      tags: ['ブラウザ', 'スマートフォン', '無料']
+    },
+    en: {
+      title: 'No-Bump Arrows', genre: 'Puzzle',
+      lead: 'Find the order where nothing bumps, and clear the board.',
+      desc: 'Tap an arrow block and it slides off the board in that direction. If another block is in the way, it bumps and you lose a life. Find the order where nothing bumps and slide every block out. Boards are generated on the spot, always solvable, and grow as you go. About 30 seconds a board, three lives, with achievements.',
+      tags: ['Browser', 'Mobile', 'Free']
+    }
+  },
+  {
     date: '2026-12-29', url: 'https://blue-earth-games.github.io/yonaka/', art: 'yonaka',
     ja: {
       title: 'よなかのかえりみち', genre: '一人称のホラー',
@@ -257,6 +332,7 @@ const GAMES = [
   }
 ];
 const LOG = [
+  { date: '2027-01-01', ja: ['新作5本をまとめて公開', '『どんどん釣り』『たまおとし防衛』『三分ダンジョン札』『いろかくれ』『やじるしぬけ』。釣り、反射アクション、カードバトル、かくれんぼ、パズルの5本です。日本語と英語に対応しています。'], en: ['Released five new games at once', 'Fishing Gone Wild, Bounce Keep, Three-Minute Dungeon Cards, Hue Hide and No-Bump Arrows: fishing, bounce action, card battles, hide-and-seek and a puzzle. All available in Japanese and English.'] },
   { date: '2026-12-29', ja: ['『よなかのかえりみち』を公開', '真夜中のトイレから、暗い家の中をふとんまで帰る一人称のホラーゲーム。日本語と英語に対応しています。'], en: ['Released The Walk Back at Midnight', 'A first-person horror game where you walk back from the bathroom to your futon through a dark house at midnight. Available in Japanese and English.'] },
   { date: '2026-12-09', ja: ['『雨よけ自転車』を公開', '自転車で雨の街を走りながら、雨粒を全部よけてゴールを目指す一人称の3Dゲーム。日本語と英語に対応しています。'], en: ['Released Rain Dodge Bike', 'A first-person 3D game where you ride through a rainy town and dodge every raindrop. Available in Japanese and English.'] },
   { date: '2026-12-07', ja: ['『ちいさな惑星づくり』を公開', '灰色の岩の玉に水や草や命を足して、青い星「Blue Earth」に育てる放置ゲーム。日本語と英語に対応しています。'], en: ['Released Tiny Planet Maker', 'An idle game where you grow a gray rock into a blue planet, a Blue Earth, by adding water, grass and life. Available in Japanese and English.'] },
@@ -393,12 +469,69 @@ function planet(x, w, h, s, t, dim) {
   x.fillStyle = sh; x.fillRect(cx - R, cy - R, R * 2, R * 2); x.restore();
   if (front) moon();
 }
+// 浮きがゆれ、魚がはねる絵（どんどん釣り）
+function fish(x, w, h, s, t, dim) {
+  const T = Math.PI * 2, wy = h * .6, x0 = w * (dim ? .45 : .25);
+  x.globalAlpha = .35; x.strokeStyle = '#3d6bff'; x.lineWidth = 2 * s; x.beginPath();
+  for (let px = x0; px <= w; px += 8 * s) { const py = wy + Math.sin(px * .03 / s + t * .05) * 4 * s; px === x0 ? x.moveTo(px, py) : x.lineTo(px, py); } x.stroke();
+  const bx = w * (dim ? .7 : .6), by = wy + Math.sin(t * .08) * 5 * s;
+  x.globalAlpha = .6; x.strokeStyle = '#ece8e1'; x.lineWidth = 1.5 * s; x.beginPath(); x.moveTo(bx, by); x.lineTo(w * .95, h * .05); x.stroke();
+  x.globalAlpha = 1; x.fillStyle = '#ece8e1'; x.beginPath(); x.arc(bx, by, 7 * s, 0, T); x.fill(); x.fillStyle = '#3d6bff'; x.beginPath(); x.arc(bx, by, 7 * s, Math.PI, T); x.fill();
+  const ph = (t % 200) / 200; if (ph < .5) { const k = ph * 2, fx = bx - 80 * s + k * 160 * s, fy = wy - Math.sin(k * Math.PI) * 90 * s, a = Math.atan2(-Math.cos(k * Math.PI) * 90, 160);
+    x.save(); x.translate(fx, fy); x.rotate(a); x.fillStyle = '#ece8e1'; x.beginPath(); x.ellipse(0, 0, 16 * s, 7 * s, 0, 0, T); x.fill();
+    x.beginPath(); x.moveTo(-14 * s, 0); x.lineTo(-24 * s, -8 * s); x.lineTo(-24 * s, 8 * s); x.fill(); x.restore(); }
+  x.globalAlpha = 1;
+}
+// 玉が壁ではね返り、上のブロックにあたる絵（たまおとし防衛）
+function bounce(x, w, h, s, t, dim) {
+  const T = Math.PI * 2, x0 = w * (dim ? .45 : .2), bw = (w - x0) / 7;
+  for (let i = 0; i < 7; i++) for (let j = 0; j < 2; j++) { const hit = ((t >> 4) + i * 3 + j) % 9 === 0;
+    x.globalAlpha = hit ? 1 : .7; x.fillStyle = (i + j) % 3 ? '#3d6bff' : '#ece8e1'; x.fillRect(x0 + i * bw + 3 * s, h * .12 + j * 30 * s, bw - 6 * s, 24 * s); }
+  for (let k = 0; k < 7; k++) { const u = (t * .006 + k * .143) % 1, tri = (v, a, b) => { v = v % 2; return a + (b - a) * (v < 1 ? v : 2 - v); };
+    const px = tri(u * 5 + k * .3, x0 + 8 * s, w - 8 * s), py = tri(u * 4 + .5, h * .12 + 60 * s, h * .9);
+    x.globalAlpha = .2; x.fillStyle = '#3d6bff'; x.beginPath(); x.arc(px, py, 11 * s, 0, T); x.fill();
+    x.globalAlpha = 1; x.fillStyle = '#ece8e1'; x.beginPath(); x.arc(px, py, 5 * s, 0, T); x.fill(); }
+  x.globalAlpha = 1;
+}
+// 3枚のカードが扇に開いてゆれる絵（三分ダンジョン札）
+function cards(x, w, h, s, t, dim) {
+  const cx = w * (dim ? .7 : .6), cy = h * .95, cw = 70 * s, ch = 100 * s;
+  for (let i = -1; i <= 1; i++) { const a = i * .28 + Math.sin(t * .02 + i) * .04, up = i === Math.round(Math.sin(t * .01)) ? 20 * s : 0;
+    x.save(); x.translate(cx, cy); x.rotate(a); x.translate(0, -ch * 1.6 - up);
+    x.fillStyle = '#ece8e1'; x.fillRect(-cw / 2, -ch / 2, cw, ch); x.strokeStyle = '#3d6bff'; x.lineWidth = 3 * s; x.strokeRect(-cw / 2 + 6 * s, -ch / 2 + 6 * s, cw - 12 * s, ch - 12 * s);
+    x.fillStyle = '#3d6bff'; x.beginPath(); if (i === 0) { x.moveTo(0, -20 * s); x.lineTo(16 * s, 0); x.lineTo(0, 20 * s); x.lineTo(-16 * s, 0); } else { x.arc(0, 0, 14 * s, 0, Math.PI * 2); } x.fill(); x.restore(); }
+}
+// 色のタイルの部屋を、ライトが探して回る絵（いろかくれ）
+function hide(x, w, h, s, t, dim) {
+  const T = Math.PI * 2, n = 8, cell = Math.min(w * (dim ? .45 : .6) / n, h * .8 / 5), x0 = w - n * cell - w * .05, y0 = h * .1, cols = ['#3d6bff', '#2a4fd0', '#ece8e1', '#9aa9e8'];
+  for (let i = 0; i < n; i++) for (let j = 0; j < 5; j++) { x.globalAlpha = .55; x.fillStyle = cols[(i * 7 + j * 3 + (i >> 2)) % 4]; x.fillRect(x0 + i * cell + 1, y0 + j * cell + 1, cell - 2, cell - 2); }
+  const lx = x0 + (Math.sin(t * .015) * .5 + .5) * n * cell, ly = y0 + (Math.cos(t * .011) * .5 + .5) * 5 * cell, g = x.createRadialGradient(lx, ly, 0, lx, ly, cell * 1.8);
+  g.addColorStop(0, 'rgba(255,240,200,.55)'); g.addColorStop(1, 'rgba(255,240,200,0)'); x.globalAlpha = 1; x.fillStyle = g; x.fillRect(0, 0, w, h);
+  const px = x0 + 5 * cell + cell / 2, py = y0 + 2 * cell + cell / 2; x.fillStyle = '#050507';
+  x.beginPath(); x.arc(px - cell * .15, py, cell * .06, 0, T); x.arc(px + cell * .15, py, cell * .06, 0, T); x.fill();
+}
+// 矢印のブロックが、盤の外へすべって抜ける絵（やじるしぬけ）
+function arrows(x, w, h, s, t, dim) {
+  const n = 5, cell = Math.min(w * (dim ? .4 : .55), h * .8) / n, x0 = w * (dim ? .6 : .5) - n * cell / 2 + w * .1, y0 = h * .5 - n * cell / 2, D = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+  const mv = (t >> 6) % (n * n), k = (t % 64) / 64;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const id = i * n + j, d = D[(i * 3 + j * 2) % 4]; if ((id * 7) % 5 === 4) continue;
+    let px = x0 + i * cell + cell / 2, py = y0 + j * cell + cell / 2, a = .85; if (id === mv) { px += d[0] * k * cell * 4; py += d[1] * k * cell * 4; a = .85 * (1 - k); }
+    x.globalAlpha = a; x.fillStyle = id === mv ? '#3d6bff' : '#ece8e1'; x.fillRect(px - cell * .42, py - cell * .42, cell * .84, cell * .84);
+    x.save(); x.translate(px, py); x.rotate(Math.atan2(d[1], d[0])); x.fillStyle = id === mv ? '#ece8e1' : '#050507';
+    x.beginPath(); x.moveTo(cell * .25, 0); x.lineTo(-cell * .15, -cell * .2); x.lineTo(-cell * .15, cell * .2); x.fill(); x.restore(); }
+  x.globalAlpha = 1;
+}
 function draw(a) {
   const cv = a.cv, r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
   const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   const x = cv.getContext('2d'), T = Math.PI * 2, s = Math.min(w, h * 1.6) / 520, t = a.t;
   x.fillStyle = '#050507'; x.fillRect(0, 0, w, h);
+  if (a.kind === 'fish') { fish(x, w, h, s, t, a.dim); return; }
+  if (a.kind === 'bounce') { bounce(x, w, h, s, t, a.dim); return; }
+  if (a.kind === 'cards') { cards(x, w, h, s, t, a.dim); return; }
+  if (a.kind === 'hide') { hide(x, w, h, s, t, a.dim); return; }
+  if (a.kind === 'arrows') { arrows(x, w, h, s, t, a.dim); return; }
   if (a.kind === 'yonaka') { yonaka(x, w, h, s, t, a.dim); return; }
   if (a.kind === 'rain') { rain(x, w, h, s, t, a.dim); return; }
   if (a.kind === 'planet') { planet(x, w, h, s, t, a.dim); return; }
